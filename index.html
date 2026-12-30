@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUNDRIFT | Glimpse.111 Media</title>
+  <meta name="description" content="SUNDRIFT — an easy-to-navigate, sunlit island-hop board game by Glimpse.111 Media, Developer Nayem H." />
+  <!-- Open Graph / Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SUNDRIFT — Island-Hop Board Game" />
+  <meta property="og:description" content="Roll, ride the wind bridges, dodge water slides, and race to the Lighthouse! Created by Glimpse.111 Media · Developer Nayem H." />
+  <meta property="og:url" content="https://nayemhasan111e.github.io/sundrift/" />
+  <meta property="og:image" content="https://nayemhasan111e.github.io/sundrift/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SUNDRIFT — Island-Hop Board Game" />
+  <meta name="twitter:description" content="Play vs Bot or Pass & Play (2-4 players). By Glimpse.111 Media · Developer Nayem H." />
+  <meta name="twitter:image" content="https://nayemhasan111e.github.io/sundrift/og-preview.png" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* ============================================
+       SUNDRIFT — Tactile Sunlit Tabletop Palette
+       Glimpse.111 Media · Developer Nayem H.
+       ============================================ */
+    :root {
+      --sand-bg: #f4ecdc;
+      --sand-deep: #e8dcc3;
+      --lagoon: #cde6e3;
+      --lagoon-deep: #98cbc7;
+      --ocean-rim: #265f69;
+      --ocean-dark: #1b464f;
+      --wood: #8b5a34;
+      --wood-light: #b88454;
+      --wood-dark: #5e3a1f;
+      --cream: #fffaf0;
+      --ink: #1e2a2c;
+      --ink-muted: #4b5d60;
+      --coral: #d95740;
+      --coral-dark: #b33e2a;
+      --teal: #1d7f87;
+      --teal-dark: #135c63;
+      --gold: #dfa026;
+      --gold-soft: #fdf0c8;
+      --sage: #2e7d5f;
+      --sage-soft: #dff2ea;
+      --sky-bridge: #1f8a96;
+      --slide-coral: #c95246;
+      --card-border: #d8ccb4;
+      --shadow-warm: 0 10px 28px rgba(45, 34, 18, 0.14);
+      --shadow-btn: 0 4px 0 var(--coral-dark), 0 8px 18px rgba(179, 62, 42, 0.25);
+      --focus-ring: #0f626a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Avenir Next', 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 250, 236, 0.92), transparent 44%),
+        radial-gradient(circle at 88% 85%, rgba(152, 203, 199, 0.35), transparent 42%),
+        radial-gradient(circle at 50% 50%, #f7f0e1 0%, #eae0c9 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle paper grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        radial-gradient(#3c2e1c 0.8px, transparent 0.8px),
+        radial-gradient(#3c2e1c 0.6px, transparent 0.6px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+    }
+
+    /* Focus visibility */
+    :where(button, input, a, [tabindex]):focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Display font for carved logo */
+    .brand-title {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Tactile Cards */
+    .table-card {
+      background: linear-gradient(180deg, #fffcf6 0%, #f9f2e4 100%);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(52, 38, 20, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Tactile Primary Button */
+    .btn-primary {
+      background: linear-gradient(180deg, #e76951 0%, var(--coral) 100%);
+      color: #fffaf4;
+      border: 1.5px solid var(--coral-dark);
+      border-radius: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--coral-dark), 0 10px 22px rgba(179, 62, 42, 0.28);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--coral-dark), 0 3px 8px rgba(179, 62, 42, 0.2);
+    }
+    .btn-primary:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 rgba(94, 58, 31, 0.25);
+      transform: none;
+    }
+
+    .btn-teal {
+      background: linear-gradient(180deg, #27949d 0%, var(--teal) 100%);
+      color: #fffaf4;
+      border: 1.5px solid var(--teal-dark);
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 var(--teal-dark), 0 6px 14px rgba(19, 92, 99, 0.2);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-teal:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+    .btn-teal:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--teal-dark);
+    }
+    .btn-teal:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 250, 240, 0.78);
+      color: var(--ink);
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: #fffdf8;
+      border-color: var(--wood-light);
+    }
+    .btn-ghost:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .seg-btn {
+      background: #efe5d1;
+      color: var(--ink-muted);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ocean-rim);
+      color: #fffaf4;
+      border-color: var(--ocean-dark);
+      box-shadow: 0 2px 6px rgba(27, 70, 79, 0.25);
+    }
+    .seg-btn:hover:not([aria-pressed="true"]) {
+      background: #e5d7bd;
+      color: var(--ink);
+    }
+
+    /* Intro Screen */
+    .intro-hero {
+      max-width: 680px;
+      margin: 24px auto 0;
+      padding: 28px 26px 26px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7eedb 100%);
+      border: 2.5px solid var(--ocean-rim);
+      border-radius: 26px;
+      box-shadow:
+        0 8px 0 var(--ocean-dark),
+        0 20px 44px rgba(27, 70, 79, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .studio-credit-plaque {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f3e8d0 0%, #e9dab9 100%);
+      border: 1.5px solid #c9b38c;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    /* Board Frame */
+    .board-frame {
+      background: linear-gradient(160deg, var(--ocean-rim) 0%, var(--ocean-dark) 100%);
+      padding: 10px;
+      border-radius: 22px;
+      box-shadow:
+        0 7px 0 #12333a,
+        0 18px 36px rgba(18, 51, 58, 0.26);
+      position: relative;
+    }
+
+    .board-surface {
+      background:
+        radial-gradient(ellipse at 50% 45%, #dff2ef 0%, #c1e3de 62%, #a8d4ce 100%);
+      border-radius: 14px;
+      border: 2px solid #488e96;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Interactive Tile hover/highlight inside SVG */
+    .tile-group {
+      cursor: pointer;
+    }
+    .tile-group .tile-rect {
+      transition: filter 0.16s ease, stroke-width 0.16s ease;
+    }
+    .tile-group:hover .tile-rect,
+    .tile-group.is-highlighted .tile-rect {
+      filter: brightness(1.07);
+      stroke: #1b464f;
+      stroke-width: 3;
+    }
+    .tile-group.is-dest .tile-rect {
+      stroke: var(--gold);
+      stroke-width: 3.5;
+      filter: brightness(1.08);
+    }
+
+    /* Connector hover glow */
+    .connector-path {
+      transition: stroke-width 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+    .connector-path.is-active {
+      filter: drop-shadow(0 0 6px rgba(255, 232, 130, 0.95));
+      opacity: 1 !important;
+    }
+
+    /* Die styling & animation */
+    .die-stage {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffffff 0%, #f3ead7 100%);
+      border: 2px solid #c9ba9e;
+      box-shadow:
+        0 5px 0 #b8a586,
+        0 10px 18px rgba(45, 34, 18, 0.18),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .die-stage.rolling {
+        animation: dieTumble 0.42s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+      }
+      @keyframes dieTumble {
+        0% { transform: rotate(0deg) scale(1); }
+        25% { transform: rotate(-14deg) scale(1.08) translateY(-4px); }
+        50% { transform: rotate(12deg) scale(0.96) translateY(0); }
+        75% { transform: rotate(-8deg) scale(1.05) translateY(-2px); }
+        100% { transform: rotate(0deg) scale(1); }
+      }
+
+      .wave-drift {
+        animation: waveDrift 6s ease-in-out infinite alternate;
+      }
+      @keyframes waveDrift {
+        0% { transform: translateX(-6px); }
+        100% { transform: translateX(6px); }
+      }
+
+      .lighthouse-glow {
+        animation: pulseGlow 2.4s ease-in-out infinite;
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.45; transform: scale(1); }
+        50% { opacity: 0.82; transform: scale(1.1); }
+      }
+
+      .banner-pop {
+        animation: bannerPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes bannerPop {
+        0% { opacity: 0; transform: translateY(6px) scale(0.97); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+    }
+
+    /* Player row highlight */
+    .player-row {
+      border: 1.5px solid #dfd3bc;
+      border-radius: 13px;
+      background: #fffdf8;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .player-row.is-active {
+      border-color: var(--ocean-rim);
+      background: linear-gradient(90deg, #fffdf8 0%, #eef7f6 100%);
+      box-shadow: 0 3px 10px rgba(38, 95, 105, 0.16);
+      transform: translateX(2px);
+    }
+
+    /* Status ribbon below board (never obscures tiles) */
+    .board-toast {
+      margin-top: 8px;
+      background: rgba(18, 51, 58, 0.78);
+      color: #fffaf0;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(255, 250, 240, 0.18);
+      text-align: center;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    .board-toast.is-visible {
+      background: rgba(16, 46, 52, 0.94);
+    }
+
+    /* Tile hover inspector pill */
+    .tile-tip {
+      min-height: 28px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Native <dialog> — Modern Web Guidance pattern */
+    dialog {
+      border: 2.5px solid var(--ocean-rim);
+      border-radius: 22px;
+      padding: 0;
+      background: linear-gradient(180deg, #fffdf8 0%, #f6ecda 100%);
+      color: var(--ink);
+      max-width: min(460px, calc(100vw - 28px));
+      width: 100%;
+      box-shadow: 0 10px 0 var(--ocean-dark), 0 28px 60px rgba(18, 51, 58, 0.36);
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.24s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog {
+        transform: scale(0.92) translateY(8px);
+      }
+    }
+    dialog::backdrop {
+      background-color: rgba(18, 51, 58, 0);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.24s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    :is(dialog[open]):where(:not([data-closing])) {
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transform: scale(1) translateY(0);
+        @starting-style {
+          transform: scale(0.92) translateY(8px);
+        }
+      }
+      &::backdrop {
+        background-color: rgba(18, 51, 58, 0.56);
+        @starting-style {
+          background-color: rgba(18, 51, 58, 0);
+        }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog,
+      dialog::backdrop {
+        transition-duration: 0.08s;
+      }
+    }
+
+    /* Legend chips */
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fffcf5;
+      border: 1px solid #d9ccb2;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Confetti canvas inside win dialog / overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Player name inputs on intro */
+    .name-input {
+      background: #fffdf8;
+      border: 1.5px solid #d5c7ab;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      width: 100%;
+      min-width: 0;
+    }
+    .name-input:focus {
+      border-color: var(--ocean-rim);
+    }
+
+    /* History log scroll */
+    .log-list {
+      max-height: 148px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #c8b89b transparent;
+    }
+
+    @media (max-width: 639px) {
+      .app-shell {
+        padding: 8px 10px 20px;
+      }
+      .intro-hero {
+        margin-top: 10px;
+        padding: 20px 16px;
+      }
+      .board-frame {
+        padding: 6px;
+        border-radius: 16px;
+      }
+      .die-stage {
+        width: 68px;
+        height: 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="visually-hidden fixed top-2 left-2 z-50 bg-[#1b464f] text-[#fffaf0] px-3 py-2 rounded-lg text-sm font-bold">
+      Skip to game
+    </a>
+
+    <!-- ========================
+         SLIM NAVIGATION HEADER
+         ======================== -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#d9ccb2]">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="headerHomeBtn" type="button" class="flex items-center gap-2 text-left rounded-xl pr-2 py-1 hover:bg-[#ebe1cd]/70 transition" aria-label="Return to Sundrift intro screen">
+          <span class="inline-grid place-items-center w-9 h-9 rounded-xl bg-[#265f69] text-[#fffaf0] shadow-sm border border-[#1b464f] shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="10" r="4" fill="#dfa026" stroke="#fffaf0" stroke-width="1.6"/>
+              <path d="M3 17c2.5-2 5-2 7.5 0s5 2 7.5 0 2.5-1 3-1"/>
+              <path d="M5 20.5c2-1.5 4-1.5 6 0s4 1.5 6 0"/>
+            </svg>
+          </span>
+          <span class="leading-tight min-w-0">
+            <span class="brand-title block text-lg font-bold text-[#1b464f] tracking-wider">Sundrift</span>
+            <span class="block text-xs font-semibold text-[#5b4d38] truncate">Glimpse.111 Media · Nayem H.</span>
+          </span>
+        </button>
+      </div>
+
+      <nav aria-label="Game controls" class="flex items-center gap-1.5">
+        <button id="btnRules" type="button" class="btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>Rules</span>
+        </button>
+        <button id="btnSound" type="button" class="btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5" aria-pressed="true" aria-label="Toggle sound effects">
+          <svg id="soundIconOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundIconOff" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="soundLabel">Sound</span>
+        </button>
+        <button id="btnResetTop" type="button" class="btn-ghost px-3 py-1.5 text-xs hidden items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Restart</span>
+        </button>
+        <button id="btnMenuTop" type="button" class="btn-ghost px-3 py-1.5 text-xs hidden items-center gap-1.5">
+          <span>Menu</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Centralized Polite Live Region for Screen Readers -->
+    <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main-content" tabindex="-1">
+      <!-- ========================
+           INTRO / TITLE SCREEN
+           ======================== -->
+      <section id="introScreen" class="intro-hero text-center" aria-labelledby="introTitle">
+        <!-- Decorative sun + waves emblem -->
+        <div class="flex justify-center mb-3">
+          <svg role="img" aria-label="Sundrift sunlit island emblem" width="112" height="78" viewBox="0 0 112 78">
+            <ellipse cx="56" cy="54" rx="46" ry="18" fill="#cde6e3" stroke="#265f69" stroke-width="2"/>
+            <path d="M24 52 C34 38, 78 38, 88 52 Z" fill="#f1d59c" stroke="#8b5a34" stroke-width="1.8"/>
+            <circle cx="56" cy="28" r="16" fill="#dfa026" stroke="#b57a12" stroke-width="2"/>
+            <circle cx="56" cy="28" r="10" fill="#f6c656"/>
+            <!-- Mini Lighthouse -->
+            <rect x="66" y="29" width="10" height="20" rx="2" fill="#fffaf0" stroke="#1b464f" stroke-width="1.6"/>
+            <rect x="66" y="34" width="10" height="5" fill="#d95740"/>
+            <path d="M64 29 L71 21 L78 29 Z" fill="#d95740" stroke="#1b464f" stroke-width="1.5"/>
+            <!-- Tiny Palm -->
+            <path d="M40 49 Q37 38 35 31" fill="none" stroke="#8b5a34" stroke-width="3" stroke-linecap="round"/>
+            <path d="M35 31 Q26 26 22 33" fill="none" stroke="#2e7d5f" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M35 31 Q33 21 42 22" fill="none" stroke="#2e7d5f" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M35 31 Q44 28 46 35" fill="none" stroke="#3e9975" stroke-width="3" stroke-linecap="round"/>
+            <!-- Waves -->
+            <path d="M18 56 Q28 52 38 56 T58 56 T78 56 T94 56" fill="none" stroke="#1d7f87" stroke-width="2" stroke-linecap="round"/>
+            <path d="M26 63 Q36 60 46 63 T66 63 T86 63" fill="none" stroke="#265f69" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </div>
+
+        <h1 id="introTitle" class="brand-title text-4xl sm:text-5xl font-bold text-[#1b464f] leading-none mb-2">
+          Sundrift
+        </h1>
+        <p class="text-sm sm:text-base font-medium text-[#4b5d60] max-w-md mx-auto mb-4">
+          Roll, ride the wind bridges, dodge water slides, and race to the Lighthouse on Tile 30!
+        </p>
+
+        <!-- Required Studio & Developer Intro Credit -->
+        <div class="mb-5">
+          <div class="studio-credit-plaque">
+            <span class="text-xs font-extrabold tracking-widest uppercase text-[#1b464f]">Glimpse.111 Media</span>
+            <span class="text-xs font-semibold text-[#5e3a1f] mt-0.5">Developer Nayem H.</span>
+          </div>
+        </div>
+
+        <!-- Simple Setup Controls -->
+        <div class="text-left bg-[#f3ead6] border border-[#d6c6a6] rounded-2xl p-4 mb-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#5e3a1f] mb-1.5">Players</p>
+              <div class="inline-flex gap-1.5" role="group" aria-label="Number of players">
+                <button type="button" class="seg-btn px-3.5 py-1.5 text-sm" data-player-count="2" aria-pressed="true">2</button>
+                <button type="button" class="seg-btn px-3.5 py-1.5 text-sm" data-player-count="3" aria-pressed="false">3</button>
+                <button type="button" class="seg-btn px-3.5 py-1.5 text-sm" data-player-count="4" aria-pressed="false">4</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#5e3a1f] mb-1.5">Game Mode</p>
+              <div class="inline-flex gap-1.5" role="group" aria-label="Game mode">
+                <button type="button" class="seg-btn px-3.5 py-1.5 text-sm" data-mode="bot" aria-pressed="true">vs Bot</button>
+                <button type="button" class="seg-btn px-3.5 py-1.5 text-sm" data-mode="local" aria-pressed="false">Pass &amp; Play</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#5e3a1f] mb-2">Racer Names</p>
+            <div id="setupNamesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="btnStartGame" type="button" class="btn-primary px-8 py-3.5 text-base sm:text-lg min-w-[200px]">
+            Start Game
+          </button>
+          <button id="btnIntroRules" type="button" class="btn-ghost px-5 py-3.5 text-sm">
+            How to Play
+          </button>
+        </div>
+
+        <p class="text-xs text-[#5d6c6e] mt-4">
+          Easy navigation: Press <kbd class="px-1.5 py-0.5 rounded bg-[#ebe1cd] border border-[#c8b89b] font-mono text-[#1e2a2c]">Space</kbd> to roll · Tap any tile to preview bridges &amp; slides
+        </p>
+      </section>
+
+      <!-- ========================
+           ACTIVE GAME ARENA
+           ======================== -->
+      <section id="gameScreen" class="hidden" aria-label="Sundrift game board">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4 items-start">
+
+          <!-- BOARD COLUMN -->
+          <div class="min-w-0 space-y-2.5">
+            <div class="board-frame">
+              <div class="board-surface">
+                <svg id="boardSvg" viewBox="0 0 760 560" class="w-full h-auto block select-none" role="img" aria-label="Sundrift 30-tile island board with wind bridges, water slides, coins, mystery cards, and star bonus tiles">
+                  <defs>
+                    <!-- Soft drop shadow for tiles and pawns -->
+                    <filter id="tileShadow" x="-10%" y="-10%" width="125%" height="130%">
+                      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#1b464f" flood-opacity="0.22"/>
+                    </filter>
+                    <filter id="pawnShadow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="2.5" flood-color="#122d33" flood-opacity="0.38"/>
+                    </filter>
+                    <linearGradient id="sandTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fffaf0"/>
+                      <stop offset="100%" stop-color="#f2e4c7"/>
+                    </linearGradient>
+                    <linearGradient id="bridgeTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e3f7f8"/>
+                      <stop offset="100%" stop-color="#b9e5e8"/>
+                    </linearGradient>
+                    <linearGradient id="slideTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fdece8"/>
+                      <stop offset="100%" stop-color="#f5cdc5"/>
+                    </linearGradient>
+                    <linearGradient id="starTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fff8d6"/>
+                      <stop offset="100%" stop-color="#f7e097"/>
+                    </linearGradient>
+                    <linearGradient id="driftTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ebf7f0"/>
+                      <stop offset="100%" stop-color="#cbe8d8"/>
+                    </linearGradient>
+                    <linearGradient id="finishTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffefaa"/>
+                      <stop offset="100%" stop-color="#e6b036"/>
+                    </linearGradient>
+                    <linearGradient id="startTile" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e3f2ed"/>
+                      <stop offset="100%" stop-color="#b7dbce"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Decorated lagoon background layers -->
+                  <g id="layerDecor" aria-hidden="true"></g>
+                  <!-- Path rope line connecting 1..30 -->
+                  <g id="layerTrack" aria-hidden="true"></g>
+                  <!-- Tiles 1..30 -->
+                  <g id="layerTiles"></g>
+                  <!-- Curved Wind Bridges & Water Slides -->
+                  <g id="layerConnectors" aria-hidden="true"></g>
+                  <!-- Player pawns -->
+                  <g id="layerPawns"></g>
+                  <!-- Hop ripple / sparkle effects -->
+                  <g id="layerFx" aria-hidden="true"></g>
+                </svg>
+              </div>
+              <!-- Slim live status ribbon (never covers tiles) -->
+              <div id="boardToast" class="board-toast" aria-hidden="true">Ready to set sail!</div>
+            </div>
+
+            <!-- Tile inspector bar & compact legend -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <p id="tileInspector" class="tile-tip flex items-center gap-1.5 m-0">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#265f69]" aria-hidden="true"></span>
+                Hover or tap any tile to inspect its shortcut or bonus.
+              </p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="legend-chip"><span class="text-[#1d7f87] font-black">▲</span> Bridge</span>
+                <span class="legend-chip"><span class="text-[#c95246] font-black">▼</span> Slide</span>
+                <span class="legend-chip"><span class="text-[#c4830c] font-black">✦</span> +Turn</span>
+                <span class="legend-chip"><span class="text-[#2e7d5f] font-black">?</span> Drift Card</span>
+                <span class="legend-chip"><span class="text-[#c4830c] font-black">★</span> Shells</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CONTROL RAIL -->
+          <aside class="space-y-3 min-w-0" aria-label="Turn controls and scoreboard">
+
+            <!-- 1. Active Turn & Die Control Card -->
+            <div class="table-card p-4 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="turnTokenBadge" class="w-9 h-9 rounded-xl grid place-items-center border-2 border-white shadow-sm shrink-0" aria-hidden="true"></div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-[#5e3a1f] leading-none">Current Turn</p>
+                    <h2 id="turnPlayerName" class="text-lg font-extrabold text-[#1b464f] truncate leading-tight mt-0.5">Coral</h2>
+                  </div>
+                </div>
+                <span id="turnBadgeTag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#e8dcc3] text-[#4b3820] shrink-0">Round 1</span>
+              </div>
+
+              <!-- Die & Actions -->
+              <div class="flex items-center gap-3.5">
+                <div id="dieStage" class="die-stage" role="img" aria-label="Die showing 1">
+                  <svg id="dieSvg" width="54" height="54" viewBox="0 0 60 60" aria-hidden="true"></svg>
+                </div>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <button id="btnRoll" type="button" class="btn-primary w-full py-3 px-4 text-base">
+                    Roll Die
+                  </button>
+                  <button id="btnBoost" type="button" class="btn-teal w-full py-2 px-3 text-xs flex items-center justify-center gap-1.5" disabled title="Spend 3 shells to hop +2 tiles before rolling">
+                    <span>Use 3 ★</span>
+                    <span class="opacity-90">(Hop +2)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Inline micro hint / status -->
+              <div class="flex items-center justify-between text-xs text-[#4b5d60] pt-1 border-t border-[#e5d9c3]">
+                <span id="statusHint">Roll a <strong>6</strong> for a Bonus Roll!</span>
+                <span class="font-mono text-[#6a5b45] hidden sm:inline">[Space]</span>
+              </div>
+            </div>
+
+            <!-- 2. Players Scoreboard -->
+            <div class="table-card p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#5e3a1f]">Racers</h2>
+                <span class="text-xs font-semibold text-[#5b6a6c]">Goal: Tile 30</span>
+              </div>
+              <div id="playersList" class="space-y-2"></div>
+            </div>
+
+            <!-- 3. Activity Feed -->
+            <div class="table-card p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#5e3a1f]">Latest Moves</h2>
+                <button id="btnRestartRail" type="button" class="text-xs font-bold text-[#1d7f87] hover:underline sm:hidden">Restart</button>
+              </div>
+              <ul id="gameLog" class="log-list space-y-1.5 text-xs text-[#314245] pr-1 m-0 list-none p-0"></ul>
+            </div>
+
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================
+       LUCKY DRIFT CARD DIALOG
+       ======================== -->
+  <dialog id="cardDialog" closedby="none" aria-labelledby="cardDialogTitle">
+    <div class="p-6 text-center space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#dff2ea] border border-[#9fd0b9] text-xs font-extrabold uppercase tracking-wider text-[#226149]">
+        Lucky Drift Card
+      </div>
+      <div id="cardIconWrap" class="mx-auto w-16 h-16 rounded-2xl grid place-items-center bg-[#fff4d6] border-2 border-[#dfa026] shadow-sm text-3xl" aria-hidden="true">
+        ✦
+      </div>
+      <h1 id="cardDialogTitle" class="brand-title text-2xl font-bold text-[#1b464f] m-0">Tailwind!</h1>
+      <p id="cardDialogBody" class="text-sm font-medium text-[#3b4c4f] m-0 leading-relaxed"></p>
+      <div class="pt-1">
+        <button id="btnCardContinue" type="button" class="btn-primary px-7 py-2.5 text-sm" autofocus>
+          Awesome!
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================
+       RULES / ABOUT DIALOG
+       ======================== -->
+  <dialog id="rulesDialog" closedby="any" aria-labelledby="rulesDialogTitle">
+    <div class="p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h1 id="rulesDialogTitle" class="brand-title text-2xl font-bold text-[#1b464f] m-0">How to Play</h1>
+          <p class="text-xs font-semibold text-[#5e3a1f] mt-0.5">Simple, sunny, and fast-paced</p>
+        </div>
+        <button id="btnCloseRules" type="button" class="btn-ghost w-9 h-9 grid place-items-center text-lg leading-none" aria-label="Close rules">×</button>
+      </div>
+
+      <ol class="space-y-2.5 text-sm text-[#2d3e40] pl-5 m-0 list-decimal">
+        <li><strong>Roll the die</strong> (or press <kbd class="px-1.5 py-0.5 rounded bg-[#ebe1cd] border border-[#c8b89b] font-mono text-xs">Space</kbd>) to hop forward along Tiles 1 → 30.</li>
+        <li><strong>Rolling a 6</strong> gives you <strong>+1 ★ Shell</strong> and a <strong>Bonus Roll!</strong></li>
+        <li><strong>Wind Bridges (▲)</strong> launch you upward to a higher tile.</li>
+        <li><strong>Water Slides (▼)</strong> splash you back down—unless you have a <strong>Shield</strong>!</li>
+        <li><strong>Star Tiles (✦)</strong> grant an extra turn and +1 ★ Shell.</li>
+        <li><strong>Lucky Drift (?)</strong> draws a surprise event card (boosts, swaps, shields, or crab pinches!).</li>
+        <li><strong>Shell Boost:</strong> Spend <strong>3 ★ Shells</strong> before rolling to hop <strong>+2 tiles</strong> right away (shortcut: <kbd class="px-1.5 py-0.5 rounded bg-[#ebe1cd] border border-[#c8b89b] font-mono text-xs">B</kbd>).</li>
+        <li><strong>Win:</strong> First racer to reach or pass the <strong>Lighthouse on Tile 30</strong> wins!</li>
+      </ol>
+
+      <div class="rounded-xl p-3 bg-[#f1e6d0] border border-[#d4c09b] flex items-center justify-between gap-3 text-xs">
+        <div>
+          <div class="font-extrabold text-[#1b464f] uppercase tracking-wider">Glimpse.111 Media</div>
+          <div class="font-semibold text-[#5e3a1f]">Developer Nayem H.</div>
+        </div>
+        <span class="font-bold text-[#4b5d60]">SUNDRIFT v1.0</span>
+      </div>
+
+      <form method="dialog" class="flex justify-end">
+        <button type="submit" value="close" class="btn-teal px-5 py-2 text-sm" autofocus>Got It</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ========================
+       VICTORY DIALOG
+       ======================== -->
+  <dialog id="winDialog" closedby="none" aria-labelledby="winDialogTitle">
+    <div class="p-6 text-center space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdf0c8] border border-[#dfa026] text-xs font-extrabold uppercase tracking-wider text-[#8a5b05]">
+        Lighthouse Reached!
+      </div>
+      <div id="winAvatarWrap" class="mx-auto w-20 h-20 rounded-2xl grid place-items-center border-4 border-white shadow-lg" aria-hidden="true"></div>
+      <div>
+        <h1 id="winDialogTitle" class="brand-title text-3xl font-bold text-[#1b464f] m-0">Coral Wins!</h1>
+        <p id="winSubtitle" class="text-sm font-medium text-[#4b5d60] mt-1 mb-0">First to beacon the Sundrift Lighthouse.</p>
+      </div>
+
+      <div id="winStats" class="grid grid-cols-3 gap-2 text-center bg-[#f3ead6] border border-[#d6c6a6] rounded-2xl p-3"></div>
+
+      <div class="text-xs font-semibold text-[#5e3a1f]">
+        Presented by <strong>Glimpse.111 Media</strong> · Developer Nayem H.
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+        <button id="btnPlayAgain" type="button" class="btn-primary px-6 py-2.5 text-sm" autofocus>Play Again</button>
+        <button id="btnWinMenu" type="button" class="btn-ghost px-5 py-2.5 text-sm">Back to Intro</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         MODERN WEB GUIDANCE: Top-layer dialog exit fallback
+         ========================================================= */
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+          return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function supportsTopLayerExit() {
+        return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+      }
+
+      async function closeTopLayer(dialogEl) {
+        if (!dialogEl.open) return;
+        if (!supportsTopLayerExit()) {
+          dialogEl.setAttribute('data-closing', '');
+          const animations = dialogEl.getAnimations({ subtree: true });
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map((a) => a.finished)),
+              new Promise((r) => setTimeout(r, 320)),
+            ]);
+          }
+          if (!dialogEl.hasAttribute('data-closing')) return;
+          dialogEl.removeAttribute('data-closing');
+        }
+        dialogEl.close();
+      }
+
+      // Light dismiss fallback for browsers lacking <dialog closedby="any">
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const d of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          d.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, d); });
+          d.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e, d)) closeTopLayer(d);
+          });
+        }
+      }
+
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* =========================================================
+         AUDIO ENGINE (Zero-dependency Web Audio API)
+         ========================================================= */
+      const Sound = (() => {
+        let ctx = null;
+        let enabled = true;
+
+        function ensureCtx() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+          const c = ensureCtx();
+          if (!c) return;
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        return {
+          setEnabled(val) { enabled = val; },
+          isEnabled() { return enabled; },
+          click() { tone(520, 0.05, 'triangle', 0.045, 0, 380); },
+          diceTick() { tone(260 + Math.random() * 140, 0.04, 'square', 0.022, 0, 140); },
+          hop(step = 0) {
+            const scale = [392, 440, 493.88, 523.25, 587.33, 659.25, 783.99];
+            tone(scale[step % scale.length], 0.11, 'triangle', 0.085);
+          },
+          bridge() {
+            tone(392, 0.18, 'sine', 0.08, 0, 587);
+            tone(523.25, 0.22, 'triangle', 0.08, 0.09, 784);
+            tone(659.25, 0.28, 'sine', 0.09, 0.18, 1046);
+          },
+          slide() {
+            tone(560, 0.26, 'sawtooth', 0.04, 0, 210);
+            tone(360, 0.28, 'sine', 0.06, 0.08, 140);
+          },
+          coin() {
+            tone(880, 0.1, 'sine', 0.075, 0);
+            tone(1174.66, 0.2, 'sine', 0.085, 0.07);
+          },
+          star() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+              tone(f, 0.2, 'triangle', 0.08, i * 0.07)
+            );
+          },
+          card() {
+            tone(493.88, 0.14, 'triangle', 0.07, 0);
+            tone(739.99, 0.22, 'sine', 0.075, 0.08);
+          },
+          shield() {
+            tone(440, 0.15, 'sine', 0.08, 0, 660);
+            tone(660, 0.18, 'triangle', 0.06, 0.07, 880);
+          },
+          win() {
+            [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1318.5].forEach((f, i) =>
+              tone(f, i === 6 ? 0.55 : 0.16, 'triangle', 0.095, i * 0.095)
+            );
+          },
+        };
+      })();
+
+      /* =========================================================
+         BOARD CONFIGURATION (30 Tiles, 6x5 Boustrophedon Snake)
+         ========================================================= */
+      const COLS = 6;
+      const ROWS = 5;
+      const TILE_W = 104;
+      const TILE_H = 88;
+      const GAP_X = 12;
+      const GAP_Y = 14;
+      const PAD_X = 38;
+      const PAD_Y = 32;
+
+      const FINISH_TILE = 30;
+
+      // Non-crossing Wind Bridges (shortcuts UP)
+      const BRIDGES = {
+        3: 10,
+        8: 17,
+        14: 23,
+        20: 29,
+      };
+
+      // Water Slides (slip DOWN)
+      const SLIDES = {
+        12: 2,
+        16: 9,
+        24: 13,
+        28: 21,
+      };
+
+      // Other special tile types
+      const STAR_TILES = new Set([11, 19, 25]);       // Bonus roll + 1 shell
+      const DRIFT_TILES = new Set([5, 15, 22, 26]);   // Mystery Lucky Drift card
+      const COIN_TILES = new Set([4, 7, 18, 27]);     // +2 shells
+
+      // Precompute tile centers (1..30)
+      const TILES = [];
+      for (let num = 1; num <= FINISH_TILE; num++) {
+        const idx = num - 1;
+        const rowFromBottom = Math.floor(idx / COLS);
+        const colInRow = idx % COLS;
+        const col = rowFromBottom % 2 === 0 ? colInRow : (COLS - 1 - colInRow);
+        const row = (ROWS - 1) - rowFromBottom;
+        const x = PAD_X + col * (TILE_W + GAP_X);
+        const y = PAD_Y + row * (TILE_H + GAP_Y);
+        const cx = x + TILE_W / 2;
+        const cy = y + TILE_H / 2;
+
+        let kind = 'sand';
+        if (num === 1) kind = 'start';
+        else if (num === FINISH_TILE) kind = 'finish';
+        else if (BRIDGES[num]) kind = 'bridge';
+        else if (SLIDES[num]) kind = 'slide';
+        else if (STAR_TILES.has(num)) kind = 'star';
+        else if (DRIFT_TILES.has(num)) kind = 'drift';
+        else if (COIN_TILES.has(num)) kind = 'coin';
+
+        TILES[num] = { num, col, row, x, y, cx, cy, kind };
+      }
+
+      /* Player presets (colorblind-friendly distinct color + shape) */
+      const PLAYER_PRESETS = [
+        { name: 'Coral', color: '#d95740', rim: '#8f2e1e', shape: 'circle', label: 'Shell' },
+        { name: 'Lagoon', color: '#1d7f87', rim: '#0f4c52', shape: 'diamond', label: 'Compass' },
+        { name: 'Sunny', color: '#d99316', rim: '#8a5804', shape: 'triangle', label: 'Sail' },
+        { name: 'Palm', color: '#2e7d5f', rim: '#1a4c38', shape: 'hex', label: 'Leaf' },
+      ];
+
+      /* Lucky Drift Event Cards */
+      const DRIFT_DECK = [
+        {
+          id: 'tailwind',
+          icon: '🌬️',
+          title: 'Tailwind Gust!',
+          text: (p) => `${p.name} catches a warm breeze and zooms forward +3 tiles!`,
+          apply: async (p) => { await movePawnBy(p, 3, 'tailwind'); },
+        },
+        {
+          id: 'shells',
+          icon: '🐚',
+          title: 'Treasure Tide!',
+          text: (p) => `${p.name} spots a sparkling shell stash and gains +3 ★ Shells!`,
+          apply: async (p) => {
+            p.shells += 3;
+            Sound.coin();
+            showToast(`${p.name} found +3 ★ Shells!`);
+          },
+        },
+        {
+          id: 'shield',
+          icon: '🛡️',
+          title: 'Sea Shield!',
+          text: (p) => `${p.name} equips a Shell Shield that blocks the next Water Slide!`,
+          apply: async (p) => {
+            p.shield = true;
+            Sound.shield();
+            showToast(`${p.name} gained a Slide Shield!`);
+          },
+        },
+        {
+          id: 'reroll',
+          icon: '✨',
+          title: 'Golden Wave!',
+          text: (p) => `${p.name} rides a lucky crest and earns an extra turn!`,
+          apply: async (p) => {
+            state.grantExtraTurn = true;
+            Sound.star();
+            showToast(`${p.name} gets a Bonus Roll!`);
+          },
+        },
+        {
+          id: 'crab',
+          icon: '🦀',
+          title: 'Cheeky Crab!',
+          text: (p) => `A playful crab pinches ${p.name}'s sandal — step back 2 tiles!`,
+          apply: async (p) => {
+            const target = Math.max(1, p.pos - 2);
+            if (target < p.pos) {
+              await animatePawnSlide(p, p.pos, target);
+              p.pos = target;
+              showToast(`${p.name} hopped back to Tile ${target}`);
+            } else {
+              showToast(`${p.name} dodged the crab at Tile 1!`);
+            }
+          },
+        },
+        {
+          id: 'swap',
+          icon: '🔄',
+          title: 'Drift Swap!',
+          text: (p, other) => other
+            ? `A swirling current swaps ${p.name} with ${other.name}!`
+            : `${p.name} gets +2 ★ Shells instead!`,
+          apply: async (p, other) => {
+            if (!other) { p.shells += 2; Sound.coin(); return; }
+            const a = p.pos;
+            const b = other.pos;
+            Sound.bridge();
+            await Promise.all([
+              animatePawnSlide(p, a, b),
+              animatePawnSlide(other, b, a),
+            ]);
+            p.pos = b;
+            other.pos = a;
+            showToast(`${p.name} & ${other.name} swapped tiles!`);
+          },
+        },
+      ];
+
+      /* =========================================================
+         GAME STATE
+         ========================================================= */
+      const state = {
+        screen: 'intro',     // 'intro' | 'game'
+        playerCount: 2,
+        mode: 'bot',         // 'bot' | 'local'
+        customNames: ['You', 'Sunny Bot', 'Reef', 'Drift'],
+        players: [],
+        turnIndex: 0,
+        round: 1,
+        dieValue: 1,
+        busy: false,
+        winner: null,
+        grantExtraTurn: false,
+        log: [],
+        botTimer: null,
+        cardResolver: null,
+        cardAutoTimer: null,
+        gameGen: 0,
+      };
+
+      /* =========================================================
+         DOM REFERENCES
+         ========================================================= */
+      const $ = (id) => document.getElementById(id);
+      const introScreen = $('introScreen');
+      const gameScreen = $('gameScreen');
+      const setupNamesGrid = $('setupNamesGrid');
+      const btnStartGame = $('btnStartGame');
+      const btnIntroRules = $('btnIntroRules');
+      const btnRules = $('btnRules');
+      const btnSound = $('btnSound');
+      const soundIconOn = $('soundIconOn');
+      const soundIconOff = $('soundIconOff');
+      const soundLabel = $('soundLabel');
+      const btnResetTop = $('btnResetTop');
+      const btnMenuTop = $('btnMenuTop');
+      const btnRestartRail = $('btnRestartRail');
+      const headerHomeBtn = $('headerHomeBtn');
+
+      const boardSvg = $('boardSvg');
+      const layerDecor = $('layerDecor');
+      const layerTrack = $('layerTrack');
+      const layerTiles = $('layerTiles');
+      const layerConnectors = $('layerConnectors');
+      const layerPawns = $('layerPawns');
+      const layerFx = $('layerFx');
+      const boardToast = $('boardToast');
+      const tileInspector = $('tileInspector');
+
+      const turnTokenBadge = $('turnTokenBadge');
+      const turnPlayerName = $('turnPlayerName');
+      const turnBadgeTag = $('turnBadgeTag');
+      const dieStage = $('dieStage');
+      const dieSvg = $('dieSvg');
+      const btnRoll = $('btnRoll');
+      const btnBoost = $('btnBoost');
+      const statusHint = $('statusHint');
+      const playersList = $('playersList');
+      const gameLog = $('gameLog');
+      const liveAnnouncer = $('liveAnnouncer');
+
+      const cardDialog = $('cardDialog');
+      const cardIconWrap = $('cardIconWrap');
+      const cardDialogTitle = $('cardDialogTitle');
+      const cardDialogBody = $('cardDialogBody');
+      const btnCardContinue = $('btnCardContinue');
+
+      const rulesDialog = $('rulesDialog');
+      const btnCloseRules = $('btnCloseRules');
+
+      const winDialog = $('winDialog');
+      const winAvatarWrap = $('winAvatarWrap');
+      const winDialogTitle = $('winDialogTitle');
+      const winSubtitle = $('winSubtitle');
+      const winStats = $('winStats');
+      const btnPlayAgain = $('btnPlayAgain');
+      const btnWinMenu = $('btnWinMenu');
+
+      const confettiCanvas = $('confettiCanvas');
+
+      /* =========================================================
+         SVG HELPERS
+         ========================================================= */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, v);
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function shapeSvgMarkup(shape, color, rim, size = 22) {
+        const s = size;
+        const half = s / 2;
+        if (shape === 'circle') {
+          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${color}" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="${rim}" stroke-width="1.8" opacity="0.55"/></svg>`;
+        }
+        if (shape === 'diamond') {
+          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 21.5,12 12,21.5 2.5,12" fill="${color}" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg>`;
+        }
+        if (shape === 'triangle') {
+          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 21.5,20 2.5,20" fill="${color}" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="15" r="2.3" fill="#fff"/></svg>`;
+        }
+        return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2" fill="${color}" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#fff"/></svg>`;
+      }
+
+      /* =========================================================
+         RENDER STATIC BOARD (Decor, Track, Tiles, Bridges/Slides)
+         ========================================================= */
+      function renderStaticBoard() {
+        layerDecor.innerHTML = '';
+        layerTrack.innerHTML = '';
+        layerTiles.innerHTML = '';
+        layerConnectors.innerHTML = '';
+
+        // Playful water ripples
+        const waves = [
+          [55, 22, 65], [340, 18, 90], [640, 22, 70],
+          [20, 250, 28], [728, 300, 30], [180, 540, 100], [500, 542, 85],
+        ];
+        waves.forEach(([x, y, w], idx) => {
+          const p = el('path', {
+            d: `M${x} ${y} Q${x + w * 0.25} ${y - 4} ${x + w * 0.5} ${y} T${x + w} ${y}`,
+            fill: 'none',
+            stroke: '#ffffff',
+            'stroke-width': 2.5,
+            'stroke-linecap': 'round',
+            opacity: idx % 2 === 0 ? '0.42' : '0.3',
+            class: 'wave-drift',
+          }, layerDecor);
+          p.style.animationDelay = `${idx * 0.4}s`;
+        });
+
+        // Subtle island sandbars tucked in corners
+        el('ellipse', { cx: 38, cy: 525, rx: 56, ry: 28, fill: '#f0dfba', opacity: '0.45' }, layerDecor);
+        el('ellipse', { cx: 726, cy: 36, rx: 54, ry: 30, fill: '#f0dfba', opacity: '0.45' }, layerDecor);
+
+        // Mini compass rose in bottom-right lagoon margin
+        const comp = el('g', { transform: 'translate(730,522)', opacity: '0.45' }, layerDecor);
+        el('circle', { cx: 0, cy: 0, r: 16, fill: 'none', stroke: '#1b464f', 'stroke-width': 1.4 }, comp);
+        el('polygon', { points: '0,-13 3.2,0 0,13 -3.2,0', fill: '#1b464f' }, comp);
+        el('polygon', { points: '-13,0 0,-3.2 13,0 0,3.2', fill: '#1b464f' }, comp);
+
+        // Subtle winding rope trail connecting 1..30
+        let d = `M ${TILES[1].cx} ${TILES[1].cy}`;
+        for (let n = 2; n <= FINISH_TILE; n++) {
+          d += ` L ${TILES[n].cx} ${TILES[n].cy}`;
+        }
+        el('path', {
+          d,
+          fill: 'none',
+          stroke: '#6da9a7',
+          'stroke-width': 14,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          opacity: '0.42',
+        }, layerTrack);
+        el('path', {
+          d,
+          fill: 'none',
+          stroke: '#fffaf0',
+          'stroke-width': 3,
+          'stroke-dasharray': '7 9',
+          'stroke-linecap': 'round',
+          opacity: '0.75',
+        }, layerTrack);
+
+        // Render Tiles 1..30
+        for (let n = 1; n <= FINISH_TILE; n++) {
+          const t = TILES[n];
+          const g = el('g', {
+            class: 'tile-group',
+            'data-tile': n,
+            transform: `translate(${t.x}, ${t.y})`,
+          }, layerTiles);
+
+          const fillMap = {
+            sand: 'url(#sandTile)',
+            bridge: 'url(#bridgeTile)',
+            slide: 'url(#slideTile)',
+            star: 'url(#starTile)',
+            drift: 'url(#driftTile)',
+            coin: 'url(#sandTile)',
+            start: 'url(#startTile)',
+            finish: 'url(#finishTile)',
+          };
+          const strokeMap = {
+            sand: '#c9b592',
+            bridge: '#1f8a96',
+            slide: '#c95246',
+            star: '#c48914',
+            drift: '#2e7d5f',
+            coin: '#d49a2a',
+            start: '#2e7d5f',
+            finish: '#9e6a06',
+          };
+
+          // Subtle bevel/base
+          el('rect', {
+            x: 0, y: 4, width: TILE_W, height: TILE_H, rx: 14,
+            fill: '#1b464f', opacity: '0.16',
+          }, g);
+
+          el('rect', {
+            class: 'tile-rect',
+            x: 0, y: 0, width: TILE_W, height: TILE_H, rx: 14,
+            fill: fillMap[t.kind],
+            stroke: strokeMap[t.kind],
+            'stroke-width': t.kind === 'finish' || t.kind === 'start' ? 2.6 : 2,
+          }, g);
+
+          // Number badge (top-left)
+          const numText = el('text', {
+            x: 11, y: 19,
+            'font-size': 13,
+            'font-weight': 800,
+            fill: t.kind === 'slide' ? '#8c2d23' : t.kind === 'finish' ? '#5c3c00' : '#2f4548',
+          }, g);
+          numText.textContent = n;
+
+          // Center / corner visual cues
+          if (t.kind === 'start') {
+            const flag = el('g', { transform: 'translate(42, 22)' }, g);
+            el('line', { x1: 6, y1: 42, x2: 6, y2: 6, stroke: '#5e3a1f', 'stroke-width': 3, 'stroke-linecap': 'round' }, flag);
+            el('path', { d: 'M7 7 L31 15 L7 23 Z', fill: '#d95740', stroke: '#8f2e1e', 'stroke-width': 1.2 }, flag);
+            const lbl = el('text', {
+              x: TILE_W / 2, y: 74, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 800, fill: '#1e5841', 'letter-spacing': '0.06em',
+            }, g);
+            lbl.textContent = 'START';
+          } else if (t.kind === 'finish') {
+            // Glowing Beacon halo
+            el('circle', {
+              cx: TILE_W / 2, cy: 36, r: 22, fill: '#fff8cf', class: 'lighthouse-glow', opacity: '0.6',
+            }, g);
+            const lh = el('g', { transform: 'translate(38, 12)' }, g);
+            el('rect', { x: 6, y: 20, width: 16, height: 32, rx: 3, fill: '#fffaf0', stroke: '#1b464f', 'stroke-width': 2 }, lh);
+            el('rect', { x: 6, y: 29, width: 16, height: 8, fill: '#d95740' }, lh);
+            el('rect', { x: 9, y: 12, width: 10, height: 9, fill: '#ffe57f', stroke: '#1b464f', 'stroke-width': 1.6 }, lh);
+            el('path', { d: 'M4 13 L14 2 L24 13 Z', fill: '#d95740', stroke: '#1b464f', 'stroke-width': 1.8 }, lh);
+            const lbl = el('text', {
+              x: TILE_W / 2, y: 76, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 900, fill: '#5c3c00', 'letter-spacing': '0.06em',
+            }, g);
+            lbl.textContent = 'FINISH';
+          } else if (t.kind === 'bridge') {
+            const dest = BRIDGES[n];
+            const tag = el('text', {
+              x: TILE_W / 2, y: 50, 'text-anchor': 'middle',
+              'font-size': 15, 'font-weight': 900, fill: '#0f616a',
+            }, g);
+            tag.textContent = `▲ ${dest}`;
+            const sub = el('text', {
+              x: TILE_W / 2, y: 69, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 700, fill: '#1b7a85',
+            }, g);
+            sub.textContent = 'BRIDGE';
+          } else if (t.kind === 'slide') {
+            const dest = SLIDES[n];
+            const tag = el('text', {
+              x: TILE_W / 2, y: 50, 'text-anchor': 'middle',
+              'font-size': 15, 'font-weight': 900, fill: '#a63327',
+            }, g);
+            tag.textContent = `▼ ${dest}`;
+            const sub = el('text', {
+              x: TILE_W / 2, y: 69, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 700, fill: '#b84235',
+            }, g);
+            sub.textContent = 'SLIDE';
+          } else if (t.kind === 'star') {
+            const ico = el('text', {
+              x: TILE_W / 2, y: 49, 'text-anchor': 'middle',
+              'font-size': 22, fill: '#c98207',
+            }, g);
+            ico.textContent = '✦';
+            const sub = el('text', {
+              x: TILE_W / 2, y: 69, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 800, fill: '#8a5804',
+            }, g);
+            sub.textContent = '+TURN';
+          } else if (t.kind === 'drift') {
+            el('circle', {
+              cx: TILE_W / 2, cy: 40, r: 16, fill: '#2e7d5f', stroke: '#fffaf0', 'stroke-width': 2,
+            }, g);
+            const q = el('text', {
+              x: TILE_W / 2, y: 46, 'text-anchor': 'middle',
+              'font-size': 18, 'font-weight': 900, fill: '#fffaf0',
+            }, g);
+            q.textContent = '?';
+            const sub = el('text', {
+              x: TILE_W / 2, y: 71, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 800, fill: '#225e47',
+            }, g);
+            sub.textContent = 'DRIFT';
+          } else if (t.kind === 'coin') {
+            el('circle', {
+              cx: TILE_W / 2, cy: 41, r: 14, fill: '#f6cb5a', stroke: '#b57a12', 'stroke-width': 2,
+            }, g);
+            const sTxt = el('text', {
+              x: TILE_W / 2, y: 46, 'text-anchor': 'middle',
+              'font-size': 15, 'font-weight': 900, fill: '#6e4500',
+            }, g);
+            sTxt.textContent = '★';
+            const sub = el('text', {
+              x: TILE_W / 2, y: 71, 'text-anchor': 'middle',
+              'font-size': 11, 'font-weight': 800, fill: '#8c5d0c',
+            }, g);
+            sub.textContent = '+2';
+          }
+
+          // Hover/tap inspection
+          g.addEventListener('pointerenter', () => inspectTile(n));
+          g.addEventListener('pointerleave', () => clearInspect());
+          g.addEventListener('click', () => inspectTile(n, true));
+        }
+
+        // Render Bridges (curved wooden/teal plank rails)
+        Object.entries(BRIDGES).forEach(([fromStr, toNum]) => {
+          const from = Number(fromStr);
+          drawBridgeConnector(from, toNum);
+        });
+
+        // Render Slides (playful wavy coral water chutes)
+        Object.entries(SLIDES).forEach(([fromStr, toNum]) => {
+          const from = Number(fromStr);
+          drawSlideConnector(from, toNum);
+        });
+      }
+
+      function drawBridgeConnector(from, to) {
+        const a = TILES[from];
+        const b = TILES[to];
+        const x1 = a.cx + 26;
+        const y1 = a.y + 4;
+        const x2 = b.cx + 26;
+        const y2 = b.y + TILE_H - 4;
+        const mx = (x1 + x2) / 2 + 24;
+        const my = (y1 + y2) / 2;
+
+        const grp = el('g', {
+          class: 'connector-path',
+          'data-from': from,
+          'data-to': to,
+          opacity: '0.9',
+        }, layerConnectors);
+
+        const d = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+        // Shadow rail
+        el('path', {
+          d, fill: 'none', stroke: '#0f4c52', 'stroke-width': 12, 'stroke-linecap': 'round', opacity: '0.18',
+          transform: 'translate(2,3)',
+        }, grp);
+        // Main bridge deck
+        el('path', {
+          d, fill: 'none', stroke: '#1f8a96', 'stroke-width': 9, 'stroke-linecap': 'round',
+        }, grp);
+        // Wooden rungs
+        el('path', {
+          d, fill: 'none', stroke: '#fff7e0', 'stroke-width': 5.5,
+          'stroke-dasharray': '3 8', 'stroke-linecap': 'butt', opacity: '0.94',
+        }, grp);
+        // Arrowhead pointing UP into destination tile edge
+        el('polygon', {
+          points: `${x2},${y2 - 8} ${x2 - 7},${y2 + 5} ${x2 + 7},${y2 + 5}`,
+          fill: '#1f8a96', stroke: '#fffaf0', 'stroke-width': 1.8,
+        }, grp);
+      }
+
+      function drawSlideConnector(from, to) {
+        const a = TILES[from];
+        const b = TILES[to];
+        const isDiagonal = a.col !== b.col;
+        // Anchor on the right side so top-left tile numbers (2, 9, 13, 21) stay 100% clear
+        const x1 = a.cx + (isDiagonal ? 26 : 24);
+        const y1 = a.y + TILE_H - 4;
+        const x2 = isDiagonal ? b.cx - 8 : b.cx + 24;
+        const y2 = b.y + 4;
+        const cx1 = isDiagonal ? x1 + 26 : x1 + 22;
+        const cy1 = y1 + (y2 - y1) * 0.45;
+        const cx2 = isDiagonal ? x2 - 12 : x2 - 18;
+        const cy2 = y1 + (y2 - y1) * 0.65;
+
+        const grp = el('g', {
+          class: 'connector-path',
+          'data-from': from,
+          'data-to': to,
+          opacity: '0.9',
+        }, layerConnectors);
+
+        const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+        el('path', {
+          d, fill: 'none', stroke: '#7a251c', 'stroke-width': 11, 'stroke-linecap': 'round', opacity: '0.18',
+          transform: 'translate(2,3)',
+        }, grp);
+        el('path', {
+          d, fill: 'none', stroke: '#d45a4d', 'stroke-width': 8, 'stroke-linecap': 'round',
+        }, grp);
+        el('path', {
+          d, fill: 'none', stroke: '#ffe7e2', 'stroke-width': 3.2,
+          'stroke-dasharray': '8 8', 'stroke-linecap': 'round', opacity: '0.92',
+        }, grp);
+        // Arrowhead pointing DOWN into destination tile edge
+        el('polygon', {
+          points: `${x2},${y2 + 8} ${x2 - 7},${y2 - 5} ${x2 + 7},${y2 - 5}`,
+          fill: '#c95246', stroke: '#fffaf0', 'stroke-width': 1.8,
+        }, grp);
+      }
+
+      /* Tile inspector & visual link highlight */
+      function inspectTile(num, playTap = false) {
+        clearInspect();
+        const tileEl = layerTiles.querySelector(`[data-tile="${num}"]`);
+        if (tileEl) tileEl.classList.add('is-highlighted');
+
+        let msg = `Tile ${num}: Safe sandy shore.`;
+        let dest = null;
+        if (num === 1) msg = `Tile 1: Start Harbor — begin your race here!`;
+        else if (num === FINISH_TILE) msg = `Tile 30: Sundrift Lighthouse — reach or pass to win!`;
+        else if (BRIDGES[num]) {
+          dest = BRIDGES[num];
+          msg = `Tile ${num}: Wind Bridge ▲ launches you ahead to Tile ${dest}!`;
+        } else if (SLIDES[num]) {
+          dest = SLIDES[num];
+          msg = `Tile ${num}: Water Slide ▼ splashes back to Tile ${dest} (blocked by Shield).`;
+        } else if (STAR_TILES.has(num)) {
+          msg = `Tile ${num}: Star Tile ✦ — grants +1 ★ Shell and a Bonus Roll!`;
+        } else if (DRIFT_TILES.has(num)) {
+          msg = `Tile ${num}: Lucky Drift ? — draw a surprise event card!`;
+        } else if (COIN_TILES.has(num)) {
+          msg = `Tile ${num}: Shell Cove ★ — collect +2 ★ Shells!`;
+        }
+
+        if (dest) {
+          const destEl = layerTiles.querySelector(`[data-tile="${dest}"]`);
+          if (destEl) destEl.classList.add('is-dest');
+          const conn = layerConnectors.querySelector(`[data-from="${num}"]`);
+          if (conn) conn.classList.add('is-active');
+        }
+
+        tileInspector.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-[#1d7f87] shrink-0" aria-hidden="true"></span><span>${msg}</span>`;
+        if (playTap) Sound.click();
+      }
+
+      function clearInspect() {
+        layerTiles.querySelectorAll('.is-highlighted, .is-dest').forEach((n) => {
+          n.classList.remove('is-highlighted', 'is-dest');
+        });
+        layerConnectors.querySelectorAll('.is-active').forEach((n) => {
+          n.classList.remove('is-active');
+        });
+        tileInspector.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-[#265f69] shrink-0" aria-hidden="true"></span><span>Hover or tap any tile to inspect its shortcut or bonus.</span>`;
+      }
+
+      /* =========================================================
+         RENDER PAWNS (Clean offset fanning so none overlap)
+         ========================================================= */
+      function getPawnOffset(slotIdx, totalOnTile) {
+        if (totalOnTile <= 1) return { dx: 0, dy: 4 };
+        if (totalOnTile === 2) return slotIdx === 0 ? { dx: -17, dy: 4 } : { dx: 17, dy: 4 };
+        if (totalOnTile === 3) {
+          return [{ dx: -18, dy: 10 }, { dx: 18, dy: 10 }, { dx: 0, dy: -8 }][slotIdx];
+        }
+        return [
+          { dx: -18, dy: -7 }, { dx: 18, dy: -7 },
+          { dx: -18, dy: 13 }, { dx: 18, dy: 13 },
+        ][slotIdx];
+      }
+
+      function drawPawnGroup(p) {
+        let g = layerPawns.querySelector(`[data-pawn="${p.id}"]`);
+        if (!g) {
+          g = el('g', {
+            'data-pawn': p.id,
+            filter: 'url(#pawnShadow)',
+          }, layerPawns);
+
+          // Base ground shadow ellipse
+          el('ellipse', { cx: 0, cy: 11, rx: 12, ry: 5, fill: '#1b464f', opacity: '0.26' }, g);
+
+          // Distinct shape token
+          if (p.shape === 'circle') {
+            el('circle', { cx: 0, cy: 0, r: 13, fill: p.color, stroke: '#fffaf0', 'stroke-width': 3 }, g);
+            el('circle', { cx: 0, cy: 0, r: 5.5, fill: 'none', stroke: p.rim, 'stroke-width': 2.2, opacity: '0.6' }, g);
+          } else if (p.shape === 'diamond') {
+            el('polygon', { points: '0,-15 15,0 0,15 -15,0', fill: p.color, stroke: '#fffaf0', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, g);
+            el('circle', { cx: 0, cy: 0, r: 3.5, fill: '#fffaf0' }, g);
+          } else if (p.shape === 'triangle') {
+            el('polygon', { points: '0,-15 15,12 -15,12', fill: p.color, stroke: '#fffaf0', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, g);
+            el('circle', { cx: 0, cy: 5, r: 3.2, fill: '#fffaf0' }, g);
+          } else {
+            el('polygon', { points: '0,-14 13,-7 13,7 0,14 -13,7 -13,-7', fill: p.color, stroke: '#fffaf0', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, g);
+            el('circle', { cx: 0, cy: 0, r: 3.4, fill: '#fffaf0' }, g);
+          }
+
+          // Shield halo (hidden unless shielded)
+          el('circle', {
+            class: 'shield-ring',
+            cx: 0, cy: 0, r: 19,
+            fill: 'none',
+            stroke: '#1d7f87',
+            'stroke-width': 2.6,
+            'stroke-dasharray': '5 3',
+            opacity: '0',
+          }, g);
+
+          // Active turn crown ring
+          el('circle', {
+            class: 'active-ring',
+            cx: 0, cy: 0, r: 22,
+            fill: 'none',
+            stroke: '#dfa026',
+            'stroke-width': 3,
+            opacity: '0',
+          }, g);
+        }
+        return g;
+      }
+
+      function renderAllPawns(skipPlayerId = null) {
+        // Group players by tile
+        const groups = {};
+        state.players.forEach((p) => {
+          (groups[p.pos] ||= []).push(p);
+        });
+
+        const active = state.players[state.turnIndex];
+
+        state.players.forEach((p) => {
+          const g = drawPawnGroup(p);
+          const shieldRing = g.querySelector('.shield-ring');
+          const activeRing = g.querySelector('.active-ring');
+          shieldRing.setAttribute('opacity', p.shield ? '0.95' : '0');
+          activeRing.setAttribute('opacity', active && active.id === p.id && !state.winner ? '0.95' : '0');
+
+          if (p.id === skipPlayerId) return;
+          const peers = groups[p.pos];
+          const slot = peers.indexOf(p);
+          const off = getPawnOffset(slot, peers.length);
+          const t = TILES[p.pos];
+          g.setAttribute('transform', `translate(${t.cx + off.dx}, ${t.cy + off.dy})`);
+        });
+
+        // Put active pawn on top for visual clarity
+        if (active) {
+          const activeNode = layerPawns.querySelector(`[data-pawn="${active.id}"]`);
+          if (activeNode) layerPawns.appendChild(activeNode);
+        }
+      }
+
+      function spawnBurst(x, y, color = '#dfa026') {
+        if (prefersReducedMotion()) return;
+        for (let i = 0; i < 8; i++) {
+          const ang = (Math.PI * 2 * i) / 8;
+          const c = el('circle', { cx: x, cy: y, r: 4, fill: color, opacity: '0.95' }, layerFx);
+          const start = performance.now();
+          const dur = 360;
+          function tick(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const dist = 6 + t * 24;
+            c.setAttribute('cx', x + Math.cos(ang) * dist);
+            c.setAttribute('cy', y + Math.sin(ang) * dist);
+            c.setAttribute('r', String(4 * (1 - t)));
+            c.setAttribute('opacity', String(1 - t));
+            if (t < 1) requestAnimationFrame(tick);
+            else c.remove();
+          }
+          requestAnimationFrame(tick);
+        }
+      }
+
+      function animatePawnHop(p, fromTile, toTile, stepIndex = 0) {
+        return new Promise((resolve) => {
+          const g = drawPawnGroup(p);
+          layerPawns.appendChild(g);
+          const a = TILES[fromTile];
+          const b = TILES[toTile];
+          if (prefersReducedMotion()) {
+            g.setAttribute('transform', `translate(${b.cx}, ${b.cy + 4})`);
+            Sound.hop(stepIndex);
+            return resolve();
+          }
+          const dur = 210;
+          const start = performance.now();
+          Sound.hop(stepIndex);
+          function frame(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            const arc = Math.sin(t * Math.PI) * 28;
+            const x = a.cx + (b.cx - a.cx) * ease;
+            const y = a.cy + (b.cy - a.cy) * ease - arc + 4;
+            const sc = 1 + Math.sin(t * Math.PI) * 0.14;
+            g.setAttribute('transform', `translate(${x}, ${y}) scale(${sc})`);
+            if (t < 1) requestAnimationFrame(frame);
+            else resolve();
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      function animatePawnSlide(p, fromTile, toTile) {
+        return new Promise((resolve) => {
+          const g = drawPawnGroup(p);
+          layerPawns.appendChild(g);
+          const a = TILES[fromTile];
+          const b = TILES[toTile];
+          if (prefersReducedMotion()) {
+            g.setAttribute('transform', `translate(${b.cx}, ${b.cy + 4})`);
+            return resolve();
+          }
+          const dur = 520;
+          const start = performance.now();
+          const cx = (a.cx + b.cx) / 2 + (toTile > fromTile ? 28 : -28);
+          const cy = (a.cy + b.cy) / 2 - 14;
+          function frame(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const inv = 1 - ease;
+            const x = inv * inv * a.cx + 2 * inv * ease * cx + ease * ease * b.cx;
+            const y = inv * inv * a.cy + 2 * inv * ease * cy + ease * ease * b.cy + 4;
+            g.setAttribute('transform', `translate(${x}, ${y})`);
+            if (t < 1) requestAnimationFrame(frame);
+            else resolve();
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      /* =========================================================
+         DIE SVG RENDERER
+         ========================================================= */
+      const PIPS = {
+        1: [[30, 30]],
+        2: [[16, 16], [44, 44]],
+        3: [[16, 16], [30, 30], [44, 44]],
+        4: [[16, 16], [44, 16], [16, 44], [44, 44]],
+        5: [[16, 16], [44, 16], [30, 30], [16, 44], [44, 44]],
+        6: [[16, 14], [44, 14], [16, 30], [44, 30], [16, 46], [44, 46]],
+      };
+
+      function renderDie(val) {
+        dieSvg.innerHTML = '';
+        const color = val === 6 ? '#d95740' : '#1b464f';
+        PIPS[val].forEach(([cx, cy]) => {
+          el('circle', { cx, cy, r: val === 1 ? 6.2 : 5.2, fill: color }, dieSvg);
+        });
+        dieStage.setAttribute('aria-label', `Die showing ${val}`);
+      }
+
+      /* =========================================================
+         HUD, ANNOUNCEMENTS & TOAST
+         ========================================================= */
+      let toastTimer = null;
+      function showToast(msg, duration = 2200) {
+        boardToast.textContent = msg;
+        boardToast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          boardToast.classList.remove('is-visible');
+        }, duration);
+      }
+
+      function announce(msg) {
+        liveAnnouncer.textContent = '';
+        requestAnimationFrame(() => { liveAnnouncer.textContent = msg; });
+      }
+
+      function addLog(msg, color = '#1b464f') {
+        state.log.unshift({ msg, color });
+        if (state.log.length > 16) state.log.pop();
+        renderLog();
+        announce(msg);
+      }
+
+      function renderLog() {
+        gameLog.innerHTML = state.log.map((entry, idx) => `
+          <li class="flex items-start gap-2 ${idx === 0 ? 'font-bold text-[#1e2a2c] banner-pop' : 'opacity-75'}">
+            <span class="mt-1.5 w-2 h-2 rounded-full shrink-0" style="background:${entry.color}" aria-hidden="true"></span>
+            <span class="leading-snug">${escapeHtml(entry.msg)}</span>
+          </li>
+        `).join('');
+      }
+
+      function renderHUD() {
+        const active = state.players[state.turnIndex];
+        if (!active) return;
+
+        turnTokenBadge.style.background = active.color;
+        turnTokenBadge.innerHTML = shapeSvgMarkup(active.shape, active.color, active.rim, 22);
+        turnPlayerName.textContent = active.isBot ? `${active.name} (Bot)` : active.name;
+        turnBadgeTag.textContent = `Round ${state.round}`;
+
+        const humanTurn = !active.isBot && !state.busy && !state.winner;
+        btnRoll.disabled = !humanTurn;
+        btnRoll.textContent = active.isBot ? 'Bot Rolling...' : (state.grantExtraTurn ? 'Roll Again!' : 'Roll Die');
+
+        const canBoost = humanTurn && active.shells >= 3 && active.pos < FINISH_TILE;
+        btnBoost.disabled = !canBoost;
+        btnBoost.title = canBoost
+          ? 'Spend 3 shells to hop forward 2 tiles right now'
+          : 'Collect 3 ★ Shells to unlock Hop +2 boost';
+
+        if (active.isBot && !state.winner) {
+          statusHint.textContent = `${active.name} is taking a turn...`;
+        } else if (active.shield) {
+          statusHint.innerHTML = `🛡️ Shield active! Next Water Slide is blocked.`;
+        } else if (active.shells >= 3) {
+          statusHint.innerHTML = `Boost ready! Spend <strong>3 ★</strong> for <strong>+2</strong> tiles.`;
+        } else {
+          statusHint.innerHTML = `Roll a <strong>6</strong> for a Bonus Roll!`;
+        }
+
+        playersList.innerHTML = state.players.map((p, idx) => {
+          const isTurn = idx === state.turnIndex && !state.winner;
+          const pct = Math.round((p.pos / FINISH_TILE) * 100);
+          return `
+            <div class="player-row px-3 py-2 ${isTurn ? 'is-active' : ''}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="shrink-0" aria-hidden="true">${shapeSvgMarkup(p.shape, p.color, p.rim, 22)}</span>
+                  <span class="font-bold text-sm truncate text-[#1e2a2c]">${escapeHtml(p.name)}</span>
+                  ${p.isBot ? '<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#e8dcc3] text-[#5e3a1f]">BOT</span>' : ''}
+                  ${p.shield ? '<span title="Slide Shield active" aria-label="Shield active" class="text-xs">🛡️</span>' : ''}
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0 text-xs font-extrabold tabular-nums">
+                  <span class="text-[#b87a0e]" title="Shells">★ ${p.shells}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#efe5d1] text-[#1b464f]">${p.pos}/${FINISH_TILE}</span>
+                </div>
+              </div>
+              <div class="mt-1.5 h-1.5 w-full rounded-full bg-[#e6dac3] overflow-hidden" aria-hidden="true">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${p.color}"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* =========================================================
+         SETUP / INTRO SCREEN
+         ========================================================= */
+      function renderSetupNames() {
+        setupNamesGrid.innerHTML = '';
+        for (let i = 0; i < state.playerCount; i++) {
+          const preset = PLAYER_PRESETS[i];
+          const isBot = state.mode === 'bot' && i > 0;
+          const labelText = isBot ? `${preset.name} (Bot)` : `Player ${i + 1}`;
+          const wrap = document.createElement('label');
+          wrap.className = 'flex items-center gap-2 bg-[#fffaf0] border border-[#d6c6a6] rounded-xl px-2.5 py-1.5 cursor-text';
+          wrap.innerHTML = `
+            <span class="shrink-0" aria-hidden="true">${shapeSvgMarkup(preset.shape, preset.color, preset.rim, 22)}</span>
+            <span class="sr-only">${labelText} name</span>
+            <input type="text" maxlength="14" class="name-input" data-name-idx="${i}" value="${escapeHtml(state.customNames[i])}" aria-label="${labelText} name" />
+          `;
+          wrap.querySelector('input').addEventListener('input', (e) => {
+            state.customNames[i] = e.target.value;
+          });
+          setupNamesGrid.appendChild(wrap);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[c]));
+      }
+
+      function initPlayers() {
+        state.players = [];
+        for (let i = 0; i < state.playerCount; i++) {
+          const preset = PLAYER_PRESETS[i];
+          const fallback = state.mode === 'bot' && i > 0 ? `${preset.name} Bot` : preset.name;
+          const raw = (state.customNames[i] || '').trim();
+          state.players.push({
+            id: i,
+            name: raw || fallback,
+            color: preset.color,
+            rim: preset.rim,
+            shape: preset.shape,
+            isBot: state.mode === 'bot' && i > 0,
+            pos: 1,
+            shells: 0,
+            shield: false,
+            stats: { rolls: 0, bridges: 0, slides: 0, boosts: 0 },
+          });
+        }
+      }
+
+      function startGame() {
+        Sound.click();
+        state.gameGen += 1;
+        state.cardResolver = null;
+        clearTimeout(state.botTimer);
+        clearTimeout(state.cardAutoTimer);
+        stopConfetti();
+        if (winDialog.open) closeTopLayer(winDialog);
+        if (cardDialog.open) closeTopLayer(cardDialog);
+
+        initPlayers();
+        state.turnIndex = 0;
+        state.round = 1;
+        state.dieValue = 1;
+        state.busy = false;
+        state.winner = null;
+        state.grantExtraTurn = false;
+        state.log = [];
+
+        layerPawns.innerHTML = '';
+        renderStaticBoard();
+        renderAllPawns();
+        renderDie(1);
+
+        state.screen = 'game';
+        introScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        btnMenuTop.classList.remove('hidden');
+        btnMenuTop.classList.add('inline-flex');
+        btnResetTop.classList.add('sm:inline-flex');
+
+        const first = state.players[0];
+        const isYou = first.name.trim().toLowerCase() === 'you';
+        addLog(isYou ? `Welcome to SUNDRIFT! You roll first.` : `Welcome to SUNDRIFT! ${first.name} rolls first.`, first.color);
+        renderHUD();
+        showToast(isYou ? `Your turn — Roll the die!` : `${first.name}'s turn — Roll the die!`);
+        btnRoll.focus();
+      }
+
+      function backToIntro() {
+        Sound.click();
+        state.gameGen += 1;
+        state.cardResolver = null;
+        clearTimeout(state.botTimer);
+        clearTimeout(state.cardAutoTimer);
+        stopConfetti();
+        if (winDialog.open) closeTopLayer(winDialog);
+        if (cardDialog.open) closeTopLayer(cardDialog);
+
+        state.screen = 'intro';
+        state.busy = false;
+        gameScreen.classList.add('hidden');
+        introScreen.classList.remove('hidden');
+        btnMenuTop.classList.add('hidden');
+        btnMenuTop.classList.remove('inline-flex');
+        btnResetTop.classList.remove('sm:inline-flex');
+        btnResetTop.classList.add('hidden');
+        renderSetupNames();
+      }
+
+      /* =========================================================
+         TURN & MOVEMENT ENGINE
+         ========================================================= */
+      function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
+      }
+
+      async function movePawnBy(p, steps, reason = 'roll') {
+        const gen = state.gameGen;
+        const target = Math.min(FINISH_TILE, p.pos + steps);
+        let stepCount = 0;
+        for (let next = p.pos + 1; next <= target; next++) {
+          await animatePawnHop(p, p.pos, next, stepCount++);
+          if (state.gameGen !== gen) return;
+          p.pos = next;
+          renderAllPawns();
+        }
+        if (reason === 'tailwind' || reason === 'boost') {
+          spawnBurst(TILES[p.pos].cx, TILES[p.pos].cy, '#dfa026');
+        }
+      }
+
+      async function rollDieAnimation(finalValue) {
+        const gen = state.gameGen;
+        dieStage.classList.add('rolling');
+        const frames = prefersReducedMotion() ? 2 : 7;
+        for (let i = 0; i < frames; i++) {
+          if (state.gameGen !== gen) {
+            dieStage.classList.remove('rolling');
+            return;
+          }
+          const fake = 1 + Math.floor(Math.random() * 6);
+          renderDie(fake);
+          Sound.diceTick();
+          await sleep(prefersReducedMotion() ? 40 : 65);
+        }
+        dieStage.classList.remove('rolling');
+        renderDie(finalValue);
+      }
+
+      function showDriftCard(card, p, other) {
+        return new Promise((resolve) => {
+          cardIconWrap.textContent = card.icon;
+          cardDialogTitle.textContent = card.title;
+          cardDialogBody.textContent = card.text(p, other);
+          btnCardContinue.textContent = p.isBot ? 'OK' : 'Awesome!';
+          Sound.card();
+          cardDialog.showModal();
+          state.cardResolver = resolve;
+
+          // If bot drew the card, auto-continue gently after 1.6s so flow stays effortless
+          if (p.isBot) {
+            clearTimeout(state.cardAutoTimer);
+            state.cardAutoTimer = setTimeout(() => {
+              if (cardDialog.open) closeDriftCard();
+            }, 1650);
+          }
+        });
+      }
+
+      async function closeDriftCard() {
+        clearTimeout(state.cardAutoTimer);
+        if (cardDialog.open) await closeTopLayer(cardDialog);
+        if (state.cardResolver) {
+          const res = state.cardResolver;
+          state.cardResolver = null;
+          res();
+        }
+      }
+
+      async function handleBoost() {
+        if (state.busy || state.winner) return;
+        const p = state.players[state.turnIndex];
+        if (p.isBot || p.shells < 3) return;
+        await executeBoost(p);
+      }
+
+      async function executeBoost(p) {
+        const gen = state.gameGen;
+        state.busy = true;
+        renderHUD();
+        p.shells -= 3;
+        p.stats.boosts += 1;
+        Sound.coin();
+        addLog(`${p.name} spent 3 ★ Shells for a +2 Hop Boost!`, p.color);
+        showToast(`${p.name} used Shell Boost (+2)!`);
+        await movePawnBy(p, 2, 'boost');
+        if (state.gameGen !== gen) return;
+
+        if (p.pos >= FINISH_TILE) {
+          await triggerWin(p);
+          return;
+        }
+        await resolveSpecialTile(p, false);
+        if (state.gameGen !== gen || state.winner) return;
+        state.busy = false;
+        renderAllPawns();
+        renderHUD();
+        if (p.isBot) scheduleBotTurn();
+      }
+
+      async function performTurn() {
+        if (state.busy || state.winner) return;
+        const gen = state.gameGen;
+        const p = state.players[state.turnIndex];
+        state.busy = true;
+        state.grantExtraTurn = false;
+        renderHUD();
+
+        const roll = 1 + Math.floor(Math.random() * 6);
+        state.dieValue = roll;
+        p.stats.rolls += 1;
+        await rollDieAnimation(roll);
+        if (state.gameGen !== gen) return;
+
+        addLog(`${p.name} rolled a ${roll}!`, p.color);
+        if (roll === 6) {
+          p.shells += 1;
+          state.grantExtraTurn = true;
+          Sound.coin();
+          showToast(`Rolled a 6! +1 ★ Shell & Bonus Roll!`);
+        }
+
+        await movePawnBy(p, roll, 'roll');
+        if (state.gameGen !== gen) return;
+
+        if (p.pos >= FINISH_TILE) {
+          await triggerWin(p);
+          return;
+        }
+
+        await resolveSpecialTile(p, true);
+        if (state.gameGen !== gen || state.winner) return;
+
+        renderAllPawns();
+
+        if (state.grantExtraTurn) {
+          addLog(`${p.name} earned a Bonus Roll!`, p.color);
+          showToast(`${p.name} gets to roll again!`);
+          state.busy = false;
+          renderHUD();
+          if (p.isBot) scheduleBotTurn(700);
+          return;
+        }
+
+        advanceTurn();
+      }
+
+      async function resolveSpecialTile(p, allowExtra = true) {
+        const gen = state.gameGen;
+        const num = p.pos;
+        if (BRIDGES[num]) {
+          const dest = BRIDGES[num];
+          p.stats.bridges += 1;
+          p.shells += 1;
+          inspectTile(num);
+          showToast(`Wind Bridge! ${p.name} zooms to Tile ${dest}!`);
+          addLog(`▲ ${p.name} rode the Wind Bridge (${num} → ${dest}) +1 ★!`, p.color);
+          Sound.bridge();
+          await sleep(220);
+          if (state.gameGen !== gen) return;
+          await animatePawnSlide(p, num, dest);
+          if (state.gameGen !== gen) return;
+          p.pos = dest;
+          spawnBurst(TILES[dest].cx, TILES[dest].cy, '#1f8a96');
+          clearInspect();
+          renderAllPawns();
+          if (p.pos >= FINISH_TILE) await triggerWin(p);
+        } else if (SLIDES[num]) {
+          const dest = SLIDES[num];
+          if (p.shield) {
+            p.shield = false;
+            Sound.shield();
+            showToast(`🛡️ ${p.name}'s Shield blocked the Water Slide!`);
+            addLog(`🛡️ ${p.name}'s Shield blocked the Slide at Tile ${num}!`, p.color);
+            spawnBurst(TILES[num].cx, TILES[num].cy, '#1d7f87');
+            await sleep(280);
+          } else {
+            p.stats.slides += 1;
+            inspectTile(num);
+            showToast(`Splash! Water Slide back to Tile ${dest}.`);
+            addLog(`▼ ${p.name} slipped down the Slide (${num} → ${dest}).`, p.color);
+            Sound.slide();
+            await sleep(220);
+            if (state.gameGen !== gen) return;
+            await animatePawnSlide(p, num, dest);
+            if (state.gameGen !== gen) return;
+            p.pos = dest;
+            spawnBurst(TILES[dest].cx, TILES[dest].cy, '#d45a4d');
+            clearInspect();
+            renderAllPawns();
+          }
+        } else if (STAR_TILES.has(num)) {
+          p.shells += 1;
+          if (allowExtra) state.grantExtraTurn = true;
+          Sound.star();
+          spawnBurst(TILES[num].cx, TILES[num].cy, '#dfa026');
+          showToast(`✦ Star Tile! +1 ★ Shell & Extra Turn!`);
+          addLog(`✦ ${p.name} landed on a Star Tile (+1 ★ & Bonus Roll)!`, p.color);
+        } else if (COIN_TILES.has(num)) {
+          p.shells += 2;
+          Sound.coin();
+          spawnBurst(TILES[num].cx, TILES[num].cy, '#f2b830');
+          showToast(`★ Shell Cove! ${p.name} collected +2 ★!`);
+          addLog(`★ ${p.name} found +2 ★ Shells at Tile ${num}!`, p.color);
+        } else if (DRIFT_TILES.has(num)) {
+          const card = DRIFT_DECK[Math.floor(Math.random() * DRIFT_DECK.length)];
+          let other = null;
+          if (card.id === 'swap') {
+            const candidates = state.players.filter((x) => x.id !== p.id && x.pos !== p.pos);
+            if (candidates.length > 0) {
+              other = candidates[Math.floor(Math.random() * candidates.length)];
+            }
+          }
+          addLog(`? ${p.name} drew "${card.title}"`, p.color);
+          await showDriftCard(card, p, other);
+          if (state.gameGen !== gen) return;
+          await card.apply(p, other);
+          if (state.gameGen !== gen) return;
+          renderAllPawns();
+          if (p.pos >= FINISH_TILE) await triggerWin(p);
+        }
+      }
+
+      function advanceTurn() {
+        state.turnIndex = (state.turnIndex + 1) % state.players.length;
+        if (state.turnIndex === 0) state.round += 1;
+        state.busy = false;
+        renderAllPawns();
+        renderHUD();
+        const next = state.players[state.turnIndex];
+        showToast(next.name.trim().toLowerCase() === 'you' ? `Your turn!` : `${next.name}'s turn!`);
+        if (next.isBot) scheduleBotTurn(750);
+      }
+
+      function scheduleBotTurn(delay = 820) {
+        clearTimeout(state.botTimer);
+        state.botTimer = setTimeout(async () => {
+          if (state.screen !== 'game' || state.winner || state.busy) return;
+          const bot = state.players[state.turnIndex];
+          if (!bot || !bot.isBot) return;
+          // Smart casual bot uses boost when it has >=3 shells and isn't right on a bridge start
+          if (bot.shells >= 3 && !BRIDGES[bot.pos + 2] && (bot.pos >= 24 || bot.shells >= 5 || Math.random() < 0.45)) {
+            await executeBoost(bot);
+            return;
+          }
+          await performTurn();
+        }, delay);
+      }
+
+      /* =========================================================
+         VICTORY & CONFETTI CELEBRATION
+         ========================================================= */
+      async function triggerWin(winner) {
+        state.winner = winner;
+        state.busy = false;
+        renderAllPawns();
+        renderHUD();
+        Sound.win();
+        addLog(`🏆 ${winner.name} reached the Sundrift Lighthouse and won!`, winner.color);
+        launchConfetti();
+
+        winAvatarWrap.style.background = winner.color;
+        winAvatarWrap.innerHTML = shapeSvgMarkup(winner.shape, winner.color, winner.rim, 44);
+        winDialogTitle.textContent = `${winner.name} Wins!`;
+        winSubtitle.textContent = `Beacon lit in Round ${state.round} — what a race!`;
+        winStats.innerHTML = `
+          <div class="bg-[#fffaf0] rounded-xl p-2 border border-[#dfd1b5]">
+            <div class="text-lg font-black text-[#1b464f] tabular-nums">${winner.stats.rolls}</div>
+            <div class="text-[11px] font-bold text-[#5e3a1f] uppercase">Rolls</div>
+          </div>
+          <div class="bg-[#fffaf0] rounded-xl p-2 border border-[#dfd1b5]">
+            <div class="text-lg font-black text-[#1d7f87] tabular-nums">${winner.stats.bridges}</div>
+            <div class="text-[11px] font-bold text-[#5e3a1f] uppercase">Bridges</div>
+          </div>
+          <div class="bg-[#fffaf0] rounded-xl p-2 border border-[#dfd1b5]">
+            <div class="text-lg font-black text-[#b87a0e] tabular-nums">★ ${winner.shells}</div>
+            <div class="text-[11px] font-bold text-[#5e3a1f] uppercase">Shells</div>
+          </div>
+        `;
+        await sleep(320);
+        winDialog.showModal();
+      }
+
+      let confettiRaf = null;
+      let confettiPieces = [];
+      function launchConfetti() {
+        if (prefersReducedMotion()) return;
+        const c = confettiCanvas;
+        const ctx = c.getContext('2d');
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const palette = ['#d95740', '#1d7f87', '#dfa026', '#2e7d5f', '#f6c656', '#fffaf0'];
+        confettiPieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * c.width,
+          y: -20 - Math.random() * c.height * 0.4,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.6 + Math.random() * 4.2,
+          size: 6 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        }));
+        const start = performance.now();
+        function frame(now) {
+          ctx.clearRect(0, 0, c.width, c.height);
+          const fade = Math.max(0, 1 - (now - start) / 4800);
+          ctx.globalAlpha = fade;
+          confettiPieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+          if (fade > 0.02) confettiRaf = requestAnimationFrame(frame);
+          else stopConfetti();
+        }
+        cancelAnimationFrame(confettiRaf);
+        confettiRaf = requestAnimationFrame(frame);
+      }
+
+      function stopConfetti() {
+        cancelAnimationFrame(confettiRaf);
+        confettiRaf = null;
+        const ctx = confettiCanvas.getContext('2d');
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+
+      /* =========================================================
+         EVENT LISTENERS & NAVIGATION
+         ========================================================= */
+      document.querySelectorAll('[data-player-count]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Sound.click();
+          state.playerCount = Number(btn.dataset.playerCount);
+          document.querySelectorAll('[data-player-count]').forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+          renderSetupNames();
+        });
+      });
+
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          Sound.click();
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('[data-mode]').forEach((b) =>
+            b.setAttribute('aria-pressed', String(b === btn))
+          );
+          // Friendly default names when toggling mode if user hasn't customized
+          if (state.mode === 'bot') {
+            if (state.customNames[0] === 'Player 1') state.customNames[0] = 'You';
+            if (state.customNames[1] === 'Player 2') state.customNames[1] = 'Sunny Bot';
+          } else {
+            if (state.customNames[0] === 'You') state.customNames[0] = 'Player 1';
+            if (state.customNames[1] === 'Sunny Bot') state.customNames[1] = 'Player 2';
+          }
+          renderSetupNames();
+        });
+      });
+
+      btnStartGame.addEventListener('click', startGame);
+      btnPlayAgain.addEventListener('click', startGame);
+      btnResetTop.addEventListener('click', startGame);
+      btnRestartRail.addEventListener('click', startGame);
+      btnMenuTop.addEventListener('click', backToIntro);
+      btnWinMenu.addEventListener('click', backToIntro);
+      headerHomeBtn.addEventListener('click', backToIntro);
+
+      btnRoll.addEventListener('click', () => performTurn());
+      btnBoost.addEventListener('click', handleBoost);
+      btnCardContinue.addEventListener('click', closeDriftCard);
+
+      // Rules dialog
+      function openRules() {
+        Sound.click();
+        rulesDialog.showModal();
+      }
+      btnRules.addEventListener('click', openRules);
+      btnIntroRules.addEventListener('click', openRules);
+      btnCloseRules.addEventListener('click', () => closeTopLayer(rulesDialog));
+      rulesDialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeTopLayer(rulesDialog);
+      });
+      rulesDialog.addEventListener('close', () => { rulesDialog.returnValue = ''; });
+
+      // Prevent accidental Esc dismissal on blocking Lucky Drift / Win modals
+      cardDialog.addEventListener('cancel', (e) => { e.preventDefault(); closeDriftCard(); });
+      winDialog.addEventListener('cancel', (e) => { e.preventDefault(); });
+
+      // Sound toggle
+      btnSound.addEventListener('click', () => {
+        const next = !Sound.isEnabled();
+        Sound.setEnabled(next);
+        btnSound.setAttribute('aria-pressed', String(next));
+        soundIconOn.classList.toggle('hidden', !next);
+        soundIconOff.classList.toggle('hidden', next);
+        soundLabel.textContent = next ? 'Sound' : 'Muted';
+        if (next) Sound.click();
+      });
+
+      // Keyboard shortcuts for effortless navigation
+      window.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea') return;
+        if (rulesDialog.open || winDialog.open) return;
+
+        if (cardDialog.open && (e.key === ' ' || e.key === 'Enter')) {
+          e.preventDefault();
+          closeDriftCard();
+          return;
+        }
+        if (state.screen === 'game' && !state.busy && !state.winner) {
+          const active = state.players[state.turnIndex];
+          if (active && !active.isBot) {
+            if (e.key === ' ' && tag !== 'button') {
+              e.preventDefault();
+              performTurn();
+            } else if (e.key.toLowerCase() === 'b' && active.shells >= 3) {
+              e.preventDefault();
+              handleBoost();
+            }
+          }
+          if (e.key.toLowerCase() === 'r') {
+            openRules();
+          }
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (confettiRaf) {
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+      });
+
+      // Initial render
+      renderSetupNames();
+      renderStaticBoard();
+      renderDie(1);
+    })();
+  </script>
+</body>
+</html>
